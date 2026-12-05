@@ -2,26 +2,15 @@
 /**
  * Analytics and Conversion Tracking for Smash B (smashb.ae)
  *
- * Google Tag Manager container GTM-TJNTGJM3 is loaded in index.html.
- * Optional direct GA4 / Google Ads IDs can also be configured via
- * VITE_GA4_ID and VITE_GADS_ID environment variables.
+ * Uses Google Tag Manager container GTM-TJNTGJM3 loaded in index.html.
  */
 
 const rawGtmId = (import.meta.env?.VITE_GTM_ID || 'GTM-TJNTGJM3').trim();
-const rawGa4Id = (import.meta.env?.VITE_GA4_ID || '').trim();
-const rawGadsId = (import.meta.env?.VITE_GADS_ID || '').trim();
-const rawGadsLabel = (import.meta.env?.VITE_GADS_CONVERSION_LABEL || '').trim();
-
-const isPlaceholderId = (id: string) =>
-  !id || /^G-X+$/i.test(id) || /^AW-X+$/i.test(id) || /^GTM-X+$/i.test(id);
+const isPlaceholderId = (id: string) => !id || /^GTM-X+$/i.test(id);
 
 export const GTM_CONTAINER_ID = isPlaceholderId(rawGtmId) ? '' : rawGtmId;
-export const GA4_MEASUREMENT_ID = isPlaceholderId(rawGa4Id) ? '' : rawGa4Id;
-export const GOOGLE_ADS_ID = isPlaceholderId(rawGadsId) ? '' : rawGadsId;
-export const GOOGLE_ADS_CONVERSION_LABEL = rawGadsLabel;
 
-export const isAnalyticsEnabled = (): boolean =>
-  Boolean(GTM_CONTAINER_ID || GA4_MEASUREMENT_ID || GOOGLE_ADS_ID);
+export const isAnalyticsEnabled = (): boolean => Boolean(GTM_CONTAINER_ID);
 
 declare global {
   interface Window {
@@ -33,8 +22,8 @@ declare global {
 let analyticsInitialized = false;
 
 export function initAnalytics(): void {
-  if (typeof window === 'undefined' || typeof document === 'undefined') return;
-  if (analyticsInitialized || !isAnalyticsEnabled()) return;
+  if (typeof window === 'undefined' || !isAnalyticsEnabled()) return;
+  if (analyticsInitialized) return;
 
   analyticsInitialized = true;
   window.dataLayer = window.dataLayer || [];
@@ -42,29 +31,6 @@ export function initAnalytics(): void {
     window.gtag = function gtag(...args: unknown[]) {
       window.dataLayer?.push(args);
     };
-    window.gtag('js', new Date());
-  }
-
-  // Only inject direct gtag.js if VITE_GA4_ID or VITE_GADS_ID is additionally set
-  const directGtagId = GA4_MEASUREMENT_ID || GOOGLE_ADS_ID;
-  if (directGtagId) {
-    if (GA4_MEASUREMENT_ID) {
-      window.gtag('config', GA4_MEASUREMENT_ID);
-    }
-    if (GOOGLE_ADS_ID) {
-      window.gtag('config', GOOGLE_ADS_ID);
-    }
-
-    const existing = document.querySelector<HTMLScriptElement>(
-      'script[data-smash-gtag="true"]'
-    );
-    if (!existing) {
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(directGtagId)}`;
-      script.setAttribute('data-smash-gtag', 'true');
-      document.head.appendChild(script);
-    }
   }
 }
 
@@ -127,10 +93,6 @@ export function trackEvent(eventName: string, params: Record<string, unknown> = 
     event: eventName,
     ...trackingData,
   });
-
-  if ((GA4_MEASUREMENT_ID || GOOGLE_ADS_ID) && typeof window.gtag === 'function') {
-    window.gtag('event', eventName, trackingData);
-  }
 }
 
 export const trackTalabatClick = (placement: string = 'hero') => {
