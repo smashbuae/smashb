@@ -52,8 +52,18 @@ export function renderSeoHeadTags(route: RouteSeoConfig): string {
     `<meta name="twitter:image:alt" content="${escapeHtmlAttr(route.ogImageAlt)}" />`
   );
 
+  if (route.id === 'home-en' || route.id === 'home-ar') {
+    lines.push(`<link rel="preload" as="image" href="/brandcharacter/smashing.svg" />`);
+  } else if (route.id === 'story-en' || route.id === 'story-ar') {
+    lines.push(`<link rel="preload" as="image" href="/brandcharacter/smashbflyingcharacter.svg" />`);
+  }
+
   if (route.lang === 'ar') {
-    lines.push(`<link rel="stylesheet" href="${ARABIC_FONTS_HREF}" data-smash-ar-fonts="true" />`);
+    lines.push(
+      `<link rel="preconnect" href="https://fonts.googleapis.com" />`,
+      `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />`,
+      `<link rel="stylesheet" href="${ARABIC_FONTS_HREF}" data-smash-ar-fonts="true" />`
+    );
   }
 
   if (jsonLd) {
@@ -140,9 +150,21 @@ export const SeoHead: React.FC<{ pathname: string }> = ({ pathname }) => {
     upsertMeta('name', 'twitter:image', route.ogImage);
     upsertMeta('name', 'twitter:image:alt', route.ogImageAlt);
 
-    // Load Cairo/Lalezar Google Fonts stylesheet only when viewing Arabic routes
+    // Load Cairo/Lalezar Google Fonts stylesheet & preconnects only when viewing Arabic routes
     const existingFonts = document.head.querySelector('link[data-smash-ar-fonts="true"]');
     if (route.lang === 'ar' && !existingFonts) {
+      if (!document.head.querySelector('link[href="https://fonts.googleapis.com"]')) {
+        const pre1 = document.createElement('link');
+        pre1.rel = 'preconnect';
+        pre1.href = 'https://fonts.googleapis.com';
+        document.head.appendChild(pre1);
+
+        const pre2 = document.createElement('link');
+        pre2.rel = 'preconnect';
+        pre2.href = 'https://fonts.gstatic.com';
+        pre2.crossOrigin = 'anonymous';
+        document.head.appendChild(pre2);
+      }
       const link = document.createElement('link');
       link.rel = 'stylesheet';
       link.href = ARABIC_FONTS_HREF;

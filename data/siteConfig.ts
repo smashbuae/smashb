@@ -158,7 +158,10 @@ export type RouteId =
   | 'location-en'
   | 'location-ar'
   | 'not-found-en'
-  | 'not-found-ar';
+  | 'not-found-ar'
+  | 'tv-aurak-s1'
+  | 'tv-aurak-s2'
+  | 'tv-aurak-s3';
 
 export interface RouteSeoConfig {
   id: RouteId;
@@ -409,6 +412,51 @@ export const NOT_FOUND_CONFIG: Record<'en' | 'ar', RouteSeoConfig> = {
   },
 };
 
+export const TV_SIGNAGE_ROUTES: RouteSeoConfig[] = [
+  {
+    id: 'tv-aurak-s1',
+    path: '/aurak/s1',
+    lang: 'en',
+    dir: 'ltr',
+    title: 'Smash B AURAK TV — Screen 1 (Menu)',
+    description: 'In-store 1920x1080 digital menu display (Screen 1) for Smash B AURAK.',
+    canonical: `${SITE_URL}/aurak/s1`,
+    robots: 'noindex, nofollow',
+    ogLocale: 'en_AE',
+    ogLocaleAlternate: 'ar_AE',
+    ogImage: `${SITE_URL}/og/og-menu.png`,
+    ogImageAlt: 'Smash B AURAK Digital Menu Screen 1',
+  },
+  {
+    id: 'tv-aurak-s2',
+    path: '/aurak/s2',
+    lang: 'en',
+    dir: 'ltr',
+    title: 'Smash B AURAK TV — Screen 2 (Showcase)',
+    description: 'In-store 1920x1080 video showcase display (Screen 2) for Smash B AURAK.',
+    canonical: `${SITE_URL}/aurak/s2`,
+    robots: 'noindex, nofollow',
+    ogLocale: 'en_AE',
+    ogLocaleAlternate: 'ar_AE',
+    ogImage: `${SITE_URL}/og/og-home.png`,
+    ogImageAlt: 'Smash B AURAK Digital Showcase Screen 2',
+  },
+  {
+    id: 'tv-aurak-s3',
+    path: '/aurak/s3',
+    lang: 'en',
+    dir: 'ltr',
+    title: 'Smash B AURAK TV — Screen 3 (Drinks & Extras)',
+    description: 'In-store 1920x1080 digital menu display (Screen 3) for Smash B AURAK.',
+    canonical: `${SITE_URL}/aurak/s3`,
+    robots: 'noindex, nofollow',
+    ogLocale: 'en_AE',
+    ogLocaleAlternate: 'ar_AE',
+    ogImage: `${SITE_URL}/og/og-menu.png`,
+    ogImageAlt: 'Smash B AURAK Digital Menu Screen 3',
+  },
+];
+
 export function normalizePathname(pathname: string): string {
   if (!pathname) return '/';
   const cleaned = pathname.split('?')[0].split('#')[0];
@@ -432,7 +480,9 @@ export function getPairedPath(pathname: string, targetLang: 'en' | 'ar'): string
 
 export function getRouteSeoByPath(pathname: string): RouteSeoConfig {
   const norm = normalizePathname(pathname);
-  const matched = PRERENDER_ROUTES.find((r) => r.path === norm);
+  const matched =
+    PRERENDER_ROUTES.find((r) => r.path === norm) ||
+    TV_SIGNAGE_ROUTES.find((r) => r.path === norm);
   if (matched) return matched;
   return isArabicPath(norm) ? NOT_FOUND_CONFIG.ar : NOT_FOUND_CONFIG.en;
 }
@@ -559,7 +609,11 @@ function buildMenuSchemaNode(lang: 'en' | 'ar') {
 }
 
 export function buildJsonLdGraph(route: RouteSeoConfig): Record<string, unknown> | null {
-  if (route.id === 'not-found-en' || route.id === 'not-found-ar') {
+  if (
+    route.id === 'not-found-en' ||
+    route.id === 'not-found-ar' ||
+    route.id.startsWith('tv-')
+  ) {
     return null;
   }
 

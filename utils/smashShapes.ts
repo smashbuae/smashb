@@ -24,6 +24,8 @@ interface ShapeParams {
   strokeWidth: number;
 }
 
+const SHAPE_CACHE = new Map<string, { clipPath: string; borderImg: string }>();
+
 function getShapeParams(
   w: number,
   h: number,
@@ -90,7 +92,6 @@ function getShapeParams(
     strokeWidth = 2.4;
   }
 
-  // Hard safety guard so curves never overlap even on tiny elements
   r = Math.min(r, minDim * 0.33);
   return { r, bowX, bowY, strokeWidth };
 }
@@ -123,38 +124,79 @@ function buildSquirclePath(w: number, h: number, params: ShapeParams): string {
   ].join(' ');
 }
 
-function applySquircleToElement(el: HTMLElement) {
-  const variant = (el.dataset.smashShape as SmashShapeVariant) || 'btn';
-  const strokeMode = el.dataset.smashStroke as SmashStrokeMode | undefined;
-  const w = el.offsetWidth;
-  const h = el.offsetHeight;
-  if (w < 8 || h < 8) return;
-
-  const prevW = Number(el.dataset.smashPrevW || 0);
-  const prevH = Number(el.dataset.smashPrevH || 0);
-  const prevStroke = el.dataset.smashPrevStroke || '';
-  const currStroke = strokeMode || 'default';
-  if (
-    Math.abs(w - prevW) < 0.5 &&
-    Math.abs(h - prevH) < 0.5 &&
-    prevStroke === currStroke
-  ) {
-    return;
-  }
-
-  el.dataset.smashPrevW = String(w);
-  el.dataset.smashPrevH = String(h);
-  el.dataset.smashPrevStroke = currStroke;
+function getCachedShapeStyles(
+  w: number,
+  h: number,
+  variant: SmashShapeVariant,
+  strokeMode?: SmashStrokeMode
+) {
+  const key = `${w}x${h}:${variant}:${strokeMode || 'default'}`;
+  const existing = SHAPE_CACHE.get(key);
+  if (existing) return existing;
 
   const params = getShapeParams(w, h, variant, strokeMode);
   const d = buildSquirclePath(w, h, params);
-
-  el.style.clipPath = `path('${d}')`;
-  if (params.strokeWidth <= 0) {
-    el.style.setProperty('--smash-border-img', 'none');
-  } else {
+  const clipPath = `path('${d}')`;
+  let borderImg = 'none';
+  if (params.strokeWidth > 0) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path fill="none" stroke="#432724" stroke-width="${params.strokeWidth}" d="${d}"/></svg>`;
-    el.style.setProperty('--smash-border-img', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+    borderImg = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  }
+
+  const computed = { clipPath, borderImg };
+  if (SHAPE_CACHE.size < 250) {
+    SHAPE_CACHE.set(key, computed);
+  }
+  return computed;
+}
+
+// Two-phase batched Read -> Write eliminates forced synchronous layout reflow loops
+function batchApplySquircles(elements: HTMLElement[]) {
+  const pendingWrites: Array<{
+    el: HTMLElement;
+    w: number;
+    h: number;
+    currStroke: string;
+    clipPath: string;
+    borderImg: string;
+  }> = [];
+
+  for (const el of elements) {
+    const variant = (el.dataset.smashShape as SmashShapeVariant) || 'btn';
+    const strokeMode = el.dataset.smashStroke as SmashStrokeMode | undefined;
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+    if (w < 8 || h < 8) continue;
+
+    const prevW = Number(el.dataset.smashPrevW || 0);
+    const prevH = Number(el.dataset.smashPrevH || 0);
+    const prevStroke = el.dataset.smashPrevStroke || '';
+    const currStroke = strokeMode || 'default';
+    if (
+      Math.abs(w - prevW) < 0.5 &&
+      Math.abs(h - prevH) < 0.5 &&
+      prevStroke === currStroke
+    ) {
+      continue;
+    }
+
+    const styles = getCachedShapeStyles(w, h, variant, strokeMode);
+    pendingWrites.push({
+      el,
+      w,
+      h,
+      currStroke,
+      clipPath: styles.clipPath,
+      borderImg: styles.borderImg,
+    });
+  }
+
+  for (const item of pendingWrites) {
+    item.el.dataset.smashPrevW = String(item.w);
+    item.el.dataset.smashPrevH = String(item.h);
+    item.el.dataset.smashPrevStroke = item.currStroke;
+    item.el.style.clipPath = item.clipPath;
+    item.el.style.setProperty('--smash-border-img', item.borderImg);
   }
 }
 
@@ -166,12 +208,12 @@ export function useSmashShapes(deps: unknown[] = []) {
     );
     if (elements.length === 0) return;
 
-    elements.forEach(applySquircleToElement);
+    batchApplySquircles(elements);
 
     if (typeof document !== 'undefined' && document.fonts?.ready) {
       document.fonts.ready.then(() => {
         if (active) {
-          elements.forEach(applySquircleToElement);
+          batchApplySquircles(elements);
         }
       });
     }
@@ -181,17 +223,30 @@ export function useSmashShapes(deps: unknown[] = []) {
         active = false;
       };
     }
+
+    let rafId = 0;
+    const dirtyTargets = new Set<HTMLElement>();
     const observer = new ResizeObserver((entries) => {
       for (const entry of entries) {
         if (entry.target instanceof HTMLElement) {
-          applySquircleToElement(entry.target);
+          dirtyTargets.add(entry.target);
         }
+      }
+      if (!rafId && dirtyTargets.size > 0) {
+        rafId = window.requestAnimationFrame(() => {
+          rafId = 0;
+          if (!active) return;
+          const batch = Array.from(dirtyTargets);
+          dirtyTargets.clear();
+          batchApplySquircles(batch);
+        });
       }
     });
 
     elements.forEach((el) => observer.observe(el));
     return () => {
       active = false;
+      if (rafId) window.cancelAnimationFrame(rafId);
       observer.disconnect();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -1,5 +1,5 @@
 {
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
   "redirects": [
     {
@@ -11,6 +11,48 @@
       "source": "/ar/about",
       "destination": "/ar/our-story",
       "statusCode": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/menu",
+      "destination": "/menu.html"
+    },
+    {
+      "source": "/our-story",
+      "destination": "/our-story.html"
+    },
+    {
+      "source": "/location",
+      "destination": "/location.html"
+    },
+    {
+      "source": "/ar",
+      "destination": "/ar.html"
+    },
+    {
+      "source": "/ar/menu",
+      "destination": "/ar/menu.html"
+    },
+    {
+      "source": "/ar/our-story",
+      "destination": "/ar/our-story.html"
+    },
+    {
+      "source": "/ar/location",
+      "destination": "/ar/location.html"
+    },
+    {
+      "source": "/aurak/s1",
+      "destination": "/aurak/s1.html"
+    },
+    {
+      "source": "/aurak/s2",
+      "destination": "/aurak/s2.html"
+    },
+    {
+      "source": "/aurak/s3",
+      "destination": "/aurak/s3.html"
     }
   ],
   "headers": [

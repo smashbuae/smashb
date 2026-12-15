@@ -72,9 +72,10 @@ async function runPrerender() {
     const renderRoute = entry.renderRoute as (url: string) => string;
     const renderSeoHeadTags = entry.renderSeoHeadTags as (route: RouteSeoConfig) => string;
     const prerenderRoutes = entry.PRERENDER_ROUTES as RouteSeoConfig[];
+    const tvRoutes = (entry.TV_SIGNAGE_ROUTES || []) as RouteSeoConfig[];
     const notFoundEn = entry.NOT_FOUND_CONFIG.en as RouteSeoConfig;
 
-    const allTargets: RouteSeoConfig[] = [...prerenderRoutes, notFoundEn];
+    const allTargets: RouteSeoConfig[] = [...prerenderRoutes, ...tvRoutes, notFoundEn];
 
     for (const route of allTargets) {
       const appHtml = renderRoute(route.path);

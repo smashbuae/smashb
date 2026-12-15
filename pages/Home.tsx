@@ -195,6 +195,7 @@ export const Home: React.FC = () => {
                     alt="Talabat"
                     width={22}
                     height={22}
+                    decoding="async"
                     className="w-5 h-5 object-contain rounded"
                   />
                   <span>{isAr ? 'اطلب عبر طلبات' : 'Order on Talabat'}</span>
@@ -923,6 +924,8 @@ export const Home: React.FC = () => {
             alt="Talabat"
             width={18}
             height={18}
+            loading="lazy"
+            decoding="async"
             className="w-4 h-4 object-contain rounded shrink-0"
           />
           <span>{isAr ? 'اطلب عبر طلبات' : 'Order on Talabat'}</span>

@@ -212,6 +212,7 @@ const Menu: React.FC = () => {
                     alt="Talabat"
                     width={22}
                     height={22}
+                    decoding="async"
                     className="w-5 h-5 object-contain rounded"
                   />
                   <span>{isAr ? 'اطلب عبر طلبات' : 'Order on Talabat'}</span>
@@ -306,7 +307,7 @@ const Menu: React.FC = () => {
           <div className="space-y-14">
             {Object.entries(MENU_DATA)
               .filter(([category]) => activeCategory === 'ALL' || activeCategory === category)
-              .map(([category, items]) => {
+              .map(([category, items], categoryIdx) => {
                 const sectionId = MENU_CATEGORY_ANCHORS[category] || category.toLowerCase().replace(/\s+/g, '-');
                 return (
                   <div key={category} id={sectionId} className="space-y-6 scroll-mt-24">
@@ -321,7 +322,7 @@ const Menu: React.FC = () => {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                      {items.map((item) => {
+                      {items.map((item, itemIdx) => {
                         const itemTranslation = MENU_LANGUAGES[language].items[item.name] || {
                           name: item.name,
                           description: item.description,
@@ -351,6 +352,7 @@ const Menu: React.FC = () => {
                                   alt={`${displayName} - Smash B Ras Al Khaimah`}
                                   width={item.width}
                                   height={item.height}
+                                  priority={categoryIdx === 0 && itemIdx < 2}
                                   className={`object-contain transform transition-transform hover:scale-105 relative z-10 ${
                                     item.name === 'Havana' ? 'w-[82%] h-[82%]' : 'w-full h-full'
                                   }`}
@@ -550,6 +552,8 @@ const Menu: React.FC = () => {
             alt="Talabat"
             width={18}
             height={18}
+            loading="lazy"
+            decoding="async"
             className="w-4 h-4 object-contain rounded shrink-0"
           />
           <span>{isAr ? 'اطلب عبر طلبات' : 'Order on Talabat'}</span>
