@@ -198,7 +198,7 @@ export const PRERENDER_ROUTES: RouteSeoConfig[] = [
     ogLocale: 'en_AE',
     ogLocaleAlternate: 'ar_AE',
     // TODO: Owner supplies custom 1200x630 OG artwork
-    ogImage: `${SITE_URL}/og/og-home.png`,
+    ogImage: `${SITE_URL}/SMASHBTHUMBNAIL.png`,
     ogImageAlt: 'Smash B smash burgers near AURAK in Ras Al Khaimah',
     alternates: {
       en: `${SITE_URL}/`,
@@ -219,7 +219,7 @@ export const PRERENDER_ROUTES: RouteSeoConfig[] = [
     ogLocale: 'ar_AE',
     ogLocaleAlternate: 'en_AE',
     // TODO: Owner supplies custom 1200x630 Arabic OG artwork
-    ogImage: `${SITE_URL}/og/og-home.png`,
+    ogImage: `${SITE_URL}/SMASHBTHUMBNAIL.png`,
     ogImageAlt: 'سماش بي برجر سماش في رأس الخيمة قرب AURAK',
     alternates: {
       en: `${SITE_URL}/`,
@@ -240,7 +240,7 @@ export const PRERENDER_ROUTES: RouteSeoConfig[] = [
     ogLocale: 'en_AE',
     ogLocaleAlternate: 'ar_AE',
     // TODO: Owner supplies custom 1200x630 Menu OG artwork
-    ogImage: `${SITE_URL}/og/og-menu.png`,
+    ogImage: `${SITE_URL}/SMASHBTHUMBNAIL.png`,
     ogImageAlt: 'Smash B Full Menu — Burgers, Loaded Fries, Milkshakes & Mojitos',
     alternates: {
       en: `${SITE_URL}/menu`,
@@ -265,7 +265,7 @@ export const PRERENDER_ROUTES: RouteSeoConfig[] = [
     ogLocale: 'ar_AE',
     ogLocaleAlternate: 'en_AE',
     // TODO: Owner supplies custom 1200x630 Arabic Menu OG artwork
-    ogImage: `${SITE_URL}/og/og-menu.png`,
+    ogImage: `${SITE_URL}/SMASHBTHUMBNAIL.png`,
     ogImageAlt: 'قائمة طعام سماش بي الكاملة في رأس الخيمة',
     alternates: {
       en: `${SITE_URL}/menu`,
@@ -290,7 +290,7 @@ export const PRERENDER_ROUTES: RouteSeoConfig[] = [
     ogLocale: 'en_AE',
     ogLocaleAlternate: 'ar_AE',
     // TODO: Owner supplies custom 1200x630 Our Story OG artwork
-    ogImage: `${SITE_URL}/og/og-our-story.png`,
+    ogImage: `${SITE_URL}/SMASHBTHUMBNAIL.png`,
     ogImageAlt: 'Smash B Story — Ras Al Khaimah Smash Burger Shop',
     alternates: {
       en: `${SITE_URL}/our-story`,
@@ -315,7 +315,7 @@ export const PRERENDER_ROUTES: RouteSeoConfig[] = [
     ogLocale: 'ar_AE',
     ogLocaleAlternate: 'en_AE',
     // TODO: Owner supplies custom 1200x630 Arabic Our Story OG artwork
-    ogImage: `${SITE_URL}/og/og-our-story.png`,
+    ogImage: `${SITE_URL}/SMASHBTHUMBNAIL.png`,
     ogImageAlt: 'قصة سماش بي وفروعنا في رأس الخيمة',
     alternates: {
       en: `${SITE_URL}/our-story`,
@@ -340,7 +340,7 @@ export const PRERENDER_ROUTES: RouteSeoConfig[] = [
     ogLocale: 'en_AE',
     ogLocaleAlternate: 'ar_AE',
     // TODO: Owner supplies custom 1200x630 Location OG artwork
-    ogImage: `${SITE_URL}/og/og-location.png`,
+    ogImage: `${SITE_URL}/SMASHBTHUMBNAIL.png`,
     ogImageAlt: 'Find Smash B near AURAK in Ras Al Khaimah',
     alternates: {
       en: `${SITE_URL}/location`,
@@ -365,7 +365,7 @@ export const PRERENDER_ROUTES: RouteSeoConfig[] = [
     ogLocale: 'ar_AE',
     ogLocaleAlternate: 'en_AE',
     // TODO: Owner supplies custom 1200x630 Arabic Location OG artwork
-    ogImage: `${SITE_URL}/og/og-location.png`,
+    ogImage: `${SITE_URL}/SMASHBTHUMBNAIL.png`,
     ogImageAlt: 'موقع سماش بي بالقرب من AURAK رأس الخيمة',
     alternates: {
       en: `${SITE_URL}/location`,
@@ -392,7 +392,7 @@ export const NOT_FOUND_CONFIG: Record<'en' | 'ar', RouteSeoConfig> = {
     robots: 'noindex, follow',
     ogLocale: 'en_AE',
     ogLocaleAlternate: 'ar_AE',
-    ogImage: `${SITE_URL}/og/og-home.png`,
+    ogImage: `${SITE_URL}/SMASHBTHUMBNAIL.png`,
     ogImageAlt: 'Smash B — Ras Al Khaimah',
   },
   ar: {
@@ -407,7 +407,7 @@ export const NOT_FOUND_CONFIG: Record<'en' | 'ar', RouteSeoConfig> = {
     robots: 'noindex, follow',
     ogLocale: 'ar_AE',
     ogLocaleAlternate: 'en_AE',
-    ogImage: `${SITE_URL}/og/og-home.png`,
+    ogImage: `${SITE_URL}/SMASHBTHUMBNAIL.png`,
     ogImageAlt: 'سماش بي — رأس الخيمة',
   },
 };
@@ -424,7 +424,7 @@ export const TV_SIGNAGE_ROUTES: RouteSeoConfig[] = [
     robots: 'noindex, nofollow',
     ogLocale: 'en_AE',
     ogLocaleAlternate: 'ar_AE',
-    ogImage: `${SITE_URL}/og/og-menu.png`,
+    ogImage: `${SITE_URL}/SMASHBTHUMBNAIL.png`,
     ogImageAlt: 'Smash B AURAK Digital Menu Screen 1',
   },
   {
@@ -438,7 +438,7 @@ export const TV_SIGNAGE_ROUTES: RouteSeoConfig[] = [
     robots: 'noindex, nofollow',
     ogLocale: 'en_AE',
     ogLocaleAlternate: 'ar_AE',
-    ogImage: `${SITE_URL}/og/og-home.png`,
+    ogImage: `${SITE_URL}/SMASHBTHUMBNAIL.png`,
     ogImageAlt: 'Smash B AURAK Digital Showcase Screen 2',
   },
   {
@@ -452,7 +452,7 @@ export const TV_SIGNAGE_ROUTES: RouteSeoConfig[] = [
     robots: 'noindex, nofollow',
     ogLocale: 'en_AE',
     ogLocaleAlternate: 'ar_AE',
-    ogImage: `${SITE_URL}/og/og-menu.png`,
+    ogImage: `${SITE_URL}/SMASHBTHUMBNAIL.png`,
     ogImageAlt: 'Smash B AURAK Digital Menu Screen 3',
   },
 ];
@@ -505,7 +505,7 @@ function buildRestaurantNode() {
     alternateName: BUSINESS_INFO.alternateNames,
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/logos/smashb-logo-1.svg`,
-    image: `${SITE_URL}/og/og-home.png`,
+    image: `${SITE_URL}/SMASHBTHUMBNAIL.png`,
     description:
       'Smash B is a 100% halal smash burger shop with one outlet near American University of Ras Al Khaimah (AURAK) in Ras Al Khaimah, UAE, and a second branch in Al Dhait opening soon.',
     telephone: BUSINESS_INFO.telephone,

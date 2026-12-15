@@ -39,8 +39,8 @@ export function renderSeoHeadTags(route: RouteSeoConfig): string {
     `<meta property="og:title" content="${escapeHtmlAttr(route.title)}" />`,
     `<meta property="og:description" content="${escapeHtmlAttr(route.description)}" />`,
     `<meta property="og:image" content="${escapeHtmlAttr(route.ogImage)}" />`,
-    `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:width" content="599" />`,
+    `<meta property="og:image:height" content="337" />`,
     `<meta property="og:image:alt" content="${escapeHtmlAttr(route.ogImageAlt)}" />`,
     `<meta property="og:site_name" content="Smash B" />`,
     `<meta property="og:locale" content="${escapeHtmlAttr(route.ogLocale)}" />`,
@@ -137,8 +137,8 @@ export const SeoHead: React.FC<{ pathname: string }> = ({ pathname }) => {
     upsertMeta('property', 'og:title', route.title);
     upsertMeta('property', 'og:description', route.description);
     upsertMeta('property', 'og:image', route.ogImage);
-    upsertMeta('property', 'og:image:width', '1200');
-    upsertMeta('property', 'og:image:height', '630');
+    upsertMeta('property', 'og:image:width', '599');
+    upsertMeta('property', 'og:image:height', '337');
     upsertMeta('property', 'og:image:alt', route.ogImageAlt);
     upsertMeta('property', 'og:site_name', 'Smash B');
     upsertMeta('property', 'og:locale', route.ogLocale);
