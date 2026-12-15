@@ -50,16 +50,6 @@ export const Home: React.FC = () => {
     >
       <SeoHead pathname={location.pathname} />
 
-      {/* TOP NOTIFICATION / BRAND RIBBON */}
-      <div className="w-full bg-[#FF1C00] text-[#EBE5D0] py-2 px-4 text-center font-bold text-xs md:text-sm tracking-wide flex items-center justify-center gap-2">
-        <Sparkles className="w-4 h-4 shrink-0 text-[#A5C7A5]" />
-        <span>
-          {isAr
-            ? 'برجر سماش طازج من 12 درهم • بالقرب من AURAK رأس الخيمة • مفتوح يومياً من 1 ظهراً حتى منتصف الليل'
-            : 'Fresh smash burgers from AED 12 • Near AURAK, Ras Al Khaimah • Open daily 1 PM – 12 AM'}
-        </span>
-      </div>
-
       {/* HEADER / NAVIGATION */}
       <header className="sticky top-0 z-40 bg-[#EBE5D0]/95 backdrop-blur-sm border-b border-[#432724]/20 px-4 md:px-8 py-3.5 transition-all">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-2">

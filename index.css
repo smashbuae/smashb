@@ -27,14 +27,112 @@
   font-display: swap;
 }
 
+/* Self-hosted Arabic Headline Font: Omnes Arabic */
+@font-face {
+  font-family: 'Omnes Arabic';
+  src: url('/fonts/omnes-arabic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Omnes Arabic';
+  src: url('/fonts/omnes-arabic-medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Omnes Arabic';
+  src: url('/fonts/omnes-arabic-bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Omnes Arabic';
+  src: url('/fonts/omnes-arabic-black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Self-hosted Arabic Secondary Font: Cairo */
+@font-face {
+  font-family: 'Cairo';
+  src: url('/fonts/Cairo-ExtraLight.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  src: url('/fonts/Cairo-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  src: url('/fonts/Cairo-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  src: url('/fonts/Cairo-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  src: url('/fonts/Cairo-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  src: url('/fonts/Cairo-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  src: url('/fonts/Cairo-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  src: url('/fonts/Cairo-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --font-primary: "Gimbot", sans-serif;
-  --font-secondary: "Clash Display", sans-serif;
-  --font-body: "Clash Display", sans-serif;
-  --font-sticker: "Popstar", "Gimbot", sans-serif;
-  
-  --font-arabic-heading: "Cairo", "Lalezar", sans-serif;
-  --font-arabic-desc: "Cairo", sans-serif;
+  --font-primary: "Gimbot", "Omnes Arabic", sans-serif;
+  --font-secondary: "Clash Display", "Cairo", sans-serif;
+  --font-body: "Clash Display", "Cairo", sans-serif;
+  --font-sticker: "Popstar", "Gimbot", "Omnes Arabic", sans-serif;
+
+  --font-arabic-heading: "Omnes Arabic", "Cairo", sans-serif;
+  --font-arabic-desc: "Cairo", "Omnes Arabic", sans-serif;
 
   /* Strict Brand Palette */
   --color-smash-red: #FF1C00;
@@ -51,7 +149,7 @@
   body {
     background-color: #EBE5D0;
     color: #432724;
-    font-family: "Clash Display", sans-serif;
+    font-family: "Clash Display", "Cairo", sans-serif;
     margin: 0;
     padding: 0;
     -webkit-font-smoothing: antialiased;
@@ -69,6 +167,40 @@
     background: #FF1C00;
     border-radius: 4px;
   }
+}
+
+/* Arabic Typography: Omnes Arabic for headlines, Cairo for secondary/body copy */
+html[lang="ar"] body,
+[dir="rtl"],
+[dir="rtl"] .font-body,
+[dir="rtl"] .font-secondary,
+[dir="rtl"] .font-mono {
+  font-family: "Cairo", "Omnes Arabic", sans-serif;
+}
+
+html[lang="ar"] .font-primary,
+[dir="rtl"] .font-primary,
+html[lang="ar"] h1,
+[dir="rtl"] h1 {
+  font-family: "Omnes Arabic", "Cairo", sans-serif;
+  letter-spacing: 0;
+}
+
+html[lang="ar"] .font-primary:not(.font-medium):not(.font-normal),
+[dir="rtl"] .font-primary:not(.font-medium):not(.font-normal) {
+  font-weight: 700;
+}
+
+html[lang="ar"] .font-primary.font-black,
+[dir="rtl"] .font-primary.font-black {
+  font-weight: 900;
+}
+
+[dir="rtl"] .tracking-tight,
+[dir="rtl"] .tracking-wide,
+[dir="rtl"] .tracking-wider,
+[dir="rtl"] .tracking-widest {
+  letter-spacing: 0;
 }
 
 @layer components {

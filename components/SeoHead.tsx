@@ -5,8 +5,11 @@ import {
   RouteSeoConfig,
 } from '../data/siteConfig';
 
-const ARABIC_FONTS_HREF =
-  'https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Lalezar&display=swap';
+const ARABIC_FONT_PRELOADS = [
+  '/fonts/omnes-arabic-bold.ttf',
+  '/fonts/Cairo-Regular.ttf',
+  '/fonts/Cairo-Bold.ttf',
+];
 
 function escapeHtmlAttr(value: string): string {
   return value
@@ -59,11 +62,11 @@ export function renderSeoHeadTags(route: RouteSeoConfig): string {
   }
 
   if (route.lang === 'ar') {
-    lines.push(
-      `<link rel="preconnect" href="https://fonts.googleapis.com" />`,
-      `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />`,
-      `<link rel="stylesheet" href="${ARABIC_FONTS_HREF}" data-smash-ar-fonts="true" />`
-    );
+    ARABIC_FONT_PRELOADS.forEach((href) => {
+      lines.push(
+        `<link rel="preload" href="${href}" as="font" type="font/ttf" crossorigin="anonymous" data-smash-ar-fonts="true" />`
+      );
+    });
   }
 
   if (jsonLd) {
@@ -150,26 +153,19 @@ export const SeoHead: React.FC<{ pathname: string }> = ({ pathname }) => {
     upsertMeta('name', 'twitter:image', route.ogImage);
     upsertMeta('name', 'twitter:image:alt', route.ogImageAlt);
 
-    // Load Cairo/Lalezar Google Fonts stylesheet & preconnects only when viewing Arabic routes
+    // Preload self-hosted Omnes Arabic and Cairo fonts when viewing Arabic routes
     const existingFonts = document.head.querySelector('link[data-smash-ar-fonts="true"]');
     if (route.lang === 'ar' && !existingFonts) {
-      if (!document.head.querySelector('link[href="https://fonts.googleapis.com"]')) {
-        const pre1 = document.createElement('link');
-        pre1.rel = 'preconnect';
-        pre1.href = 'https://fonts.googleapis.com';
-        document.head.appendChild(pre1);
-
-        const pre2 = document.createElement('link');
-        pre2.rel = 'preconnect';
-        pre2.href = 'https://fonts.gstatic.com';
-        pre2.crossOrigin = 'anonymous';
-        document.head.appendChild(pre2);
-      }
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = ARABIC_FONTS_HREF;
-      link.setAttribute('data-smash-ar-fonts', 'true');
-      document.head.appendChild(link);
+      ARABIC_FONT_PRELOADS.forEach((href) => {
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'font';
+        link.type = 'font/ttf';
+        link.crossOrigin = 'anonymous';
+        link.href = href;
+        link.setAttribute('data-smash-ar-fonts', 'true');
+        document.head.appendChild(link);
+      });
     }
 
     // Sync JSON-LD structured data

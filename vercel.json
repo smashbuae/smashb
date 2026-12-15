@@ -84,7 +84,7 @@
       ]
     },
     {
-      "source": "/(.*)\\.(webp|avif|png|svg|woff2|woff|eot)",
+      "source": "/(.*)\\.(webp|avif|png|svg|woff2|woff|eot|ttf)",
       "headers": [
         {
           "key": "Cache-Control",

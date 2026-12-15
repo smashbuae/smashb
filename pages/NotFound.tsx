@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { MapPin, ExternalLink, Sparkles } from 'lucide-react';
+import { MapPin, ExternalLink } from 'lucide-react';
 import { useLanguage } from '../LanguageContext';
 import { useSmashShapes } from '../utils/smashShapes';
 import SeoHead from '../components/SeoHead';
@@ -18,15 +18,6 @@ const NotFound: React.FC = () => {
       dir={dir}
     >
       <SeoHead pathname={location.pathname} />
-
-      <div className="w-full bg-[#FF1C00] text-[#EBE5D0] py-2 px-4 text-center font-bold text-xs md:text-sm tracking-wide flex items-center justify-center gap-2">
-        <Sparkles className="w-4 h-4 shrink-0 text-[#A5C7A5]" />
-        <span>
-          {isAr
-            ? 'برجر سماش طازج من 12 درهم • بالقرب من AURAK رأس الخيمة • يومياً 1 ظهراً – 12 ليلاً'
-            : 'Fresh smash burgers from AED 12 • Near AURAK, Ras Al Khaimah • Open daily 1 PM – 12 AM'}
-        </span>
-      </div>
 
       <header className="sticky top-0 z-40 bg-[#EBE5D0]/95 backdrop-blur-sm border-b border-[#432724]/20 px-4 md:px-8 py-3.5">
         <div className="max-w-6xl mx-auto flex items-center justify-between">

@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   Phone,
-  Sparkles,
   MessageCircle,
   ExternalLink,
 } from 'lucide-react';
@@ -57,16 +56,6 @@ const Menu: React.FC = () => {
       dir={dir}
     >
       <SeoHead pathname={location.pathname} />
-
-      {/* TOP NOTIFICATION RIBBON */}
-      <div className="w-full bg-[#FF1C00] text-[#EBE5D0] py-2 px-4 text-center font-bold text-xs md:text-sm tracking-wide flex items-center justify-center gap-2">
-        <Sparkles className="w-4 h-4 shrink-0 text-[#A5C7A5]" />
-        <span>
-          {isAr
-            ? 'برجر سماش طازج من 12 درهم • حلال 100% • مفتوح يومياً من 1 ظهراً حتى منتصف الليل'
-            : 'Fresh smash burgers from AED 12 • 100% Halal • Open daily 1 PM – 12 AM'}
-        </span>
-      </div>
 
       {/* HEADER / NAVIGATION */}
       <header className="sticky top-0 z-40 bg-[#EBE5D0]/95 backdrop-blur-sm border-b border-[#432724]/20 px-4 md:px-8 py-3.5 transition-all">
