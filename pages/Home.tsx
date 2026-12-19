@@ -55,7 +55,7 @@ export const Home: React.FC = () => {
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-2">
           <Link to={homePath} className="flex items-center gap-2 group shrink-0">
             <img
-              src="/logos/smashb-logo-4.svg"
+              src="/logos/smashb-logo-1.svg"
               alt="Smash B Logo"
               width={48}
               height={48}

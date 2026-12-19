@@ -23,7 +23,7 @@ const NotFound: React.FC = () => {
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <Link to={isAr ? '/ar' : '/'} className="flex items-center gap-2">
             <img
-              src="/logos/smashb-logo-4.svg"
+              src="/logos/smashb-logo-1.svg"
               alt="Smash B Logo"
               width={48}
               height={48}
