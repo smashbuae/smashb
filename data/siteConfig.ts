@@ -50,7 +50,7 @@ export const BUSINESS_INFO = {
     tiktok: 'https://www.tiktok.com/@smashbuae',
     snapchat: 'https://snapchat.com/t/cbTUmbL0',
     talabat: 'https://www.talabat.com/uae/smash-b',
-    facebook: null as string | null, // TODO: Owner supplies official Facebook page URL
+    facebook: 'https://www.facebook.com/smashbburgers/',
     threads: null as string | null, // TODO: Owner supplies official Threads profile URL
   },
 };

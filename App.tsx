@@ -7,6 +7,7 @@ import Location from './pages/Location';
 import AurakTv from './pages/AurakTv';
 import NotFound from './pages/NotFound';
 import LanguageSuggestionBanner from './components/LanguageSuggestionBanner';
+import ElfsightChatbot from './components/ElfsightChatbot';
 import { LanguageProvider } from './LanguageContext';
 import { initAnalytics } from './analytics';
 
@@ -141,6 +142,7 @@ export const AppShell: React.FC = () => {
       <main className="min-h-screen w-full bg-[#EBE5D0] text-[#432724] relative selection:bg-[#FF1C00] selection:text-white">
         <AppRoutes />
       </main>
+      {!isTvRoute && <ElfsightChatbot />}
     </LanguageProvider>
   );
 };

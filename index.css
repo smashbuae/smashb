@@ -145,6 +145,8 @@
   html {
     scroll-behavior: smooth;
     background-color: #EBE5D0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
   body {
     background-color: #EBE5D0;
@@ -154,18 +156,19 @@
     padding: 0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
-  
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
+
+  /* Hide scrollbars while keeping scroll functionality */
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
-  ::-webkit-scrollbar-track {
-    background: #EBE5D0;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #FF1C00;
-    border-radius: 4px;
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
 }
 
@@ -445,3 +448,156 @@ button[data-smash-shape].smash-hit {
     animation: none !important;
   }
 }
+
+/* Smash B Brand Theme Overrides for Elfsight Google Reviews (Light DOM fallback) */
+.smash-reviews-widget {
+  --smash-rw-bg: transparent;
+  --smash-rw-card: #f8f4e8;
+  --smash-rw-cream: #ebe5d0;
+  --smash-rw-brown: #432724;
+  --smash-rw-brown-muted: rgba(67, 39, 36, 0.72);
+  --smash-rw-red: #ff1c00;
+  --smash-rw-red-hover: #c81600;
+  font-family: "Clash Display", "Cairo", sans-serif;
+  color: var(--smash-rw-brown);
+}
+
+.smash-reviews-widget .es-widget-background-container,
+.smash-reviews-widget .es-main-content,
+.smash-reviews-widget [class*="WidgetBackground__Container"],
+.smash-reviews-widget [class*="Main__Container"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  font-family: "Clash Display", "Cairo", sans-serif !important;
+  color: var(--smash-rw-brown) !important;
+}
+
+.smash-reviews-widget .es-review-container,
+.smash-reviews-widget [class*="ReviewCard__Container"],
+.smash-reviews-widget [class*="Review__Container"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--smash-rw-brown) !important;
+}
+
+.smash-reviews-widget .es-header-container,
+.smash-reviews-widget .es-badge-container,
+.smash-reviews-widget [class*="Header__Container"],
+.smash-reviews-widget [class*="HeaderComponent__Container"],
+.smash-reviews-widget .es-review-background-container,
+.smash-reviews-widget [class*="ReviewBackground__Container"] {
+  background: var(--smash-rw-card) !important;
+  background-color: var(--smash-rw-card) !important;
+  border: 2px solid var(--smash-rw-brown) !important;
+  border-radius: 20px !important;
+  box-shadow: none !important;
+  color: var(--smash-rw-brown) !important;
+}
+
+.smash-reviews-widget .es-widget-title,
+.smash-reviews-widget .es-widget-title *,
+.smash-reviews-widget .es-header-title,
+.smash-reviews-widget .es-header-title *,
+.smash-reviews-widget [class*="WidgetTitle"],
+.smash-reviews-widget [class*="WidgetTitle"] *,
+.smash-reviews-widget [class*="RatingValue"],
+.smash-reviews-widget [class*="RatingValue"] * {
+  font-family: "Gimbot", "Omnes Arabic", sans-serif !important;
+  color: var(--smash-rw-brown) !important;
+}
+
+.smash-reviews-widget .es-review-background-container p,
+.smash-reviews-widget .es-review-background-container span,
+.smash-reviews-widget .es-review-background-container div,
+.smash-reviews-widget .es-review-content-text,
+.smash-reviews-widget .es-review-content-text *,
+.smash-reviews-widget .es-review-content-title,
+.smash-reviews-widget .es-review-content-title *,
+.smash-reviews-widget [class*="ReviewBackground__Container"] p,
+.smash-reviews-widget [class*="ReviewBackground__Container"] span,
+.smash-reviews-widget [class*="ReviewBackground__Container"] div,
+.smash-reviews-widget [class*="ReviewText"],
+.smash-reviews-widget [class*="ReviewText"] *,
+.smash-reviews-widget [class*="ReviewContent"],
+.smash-reviews-widget [class*="ReviewContent"] * {
+  font-family: "Clash Display", "Cairo", sans-serif !important;
+  color: var(--smash-rw-brown) !important;
+}
+
+.smash-reviews-widget .es-review-author-name,
+.smash-reviews-widget .es-review-author-name *,
+.smash-reviews-widget [class*="ReviewAuthor__Name"],
+.smash-reviews-widget [class*="ReviewAuthor__Name"] * {
+  font-family: "Clash Display", "Cairo", sans-serif !important;
+  color: var(--smash-rw-brown) !important;
+  font-weight: 700 !important;
+}
+
+.smash-reviews-widget .es-review-author-avatar *,
+.smash-reviews-widget [class*="Avatar"] *,
+.smash-reviews-widget [class*="Userpic"] * {
+  color: #ffffff !important;
+}
+
+.smash-reviews-widget .es-review-info-date,
+.smash-reviews-widget .es-review-info-date *,
+.smash-reviews-widget [class*="ReviewInfo__Date"],
+.smash-reviews-widget [class*="ReviewInfo__Date"] *,
+.smash-reviews-widget [class*="RatingTotal"],
+.smash-reviews-widget [class*="Header__ReviewsCount"] {
+  color: var(--smash-rw-brown-muted) !important;
+}
+
+.smash-reviews-widget .es-header-write-review-button,
+.smash-reviews-widget [class*="WriteReviewButton"],
+.smash-reviews-widget .es-load-more-button,
+.smash-reviews-widget [class*="LoadMoreButton"] {
+  background: var(--smash-rw-red) !important;
+  background-color: var(--smash-rw-red) !important;
+  color: var(--smash-rw-cream) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-family: "Clash Display", "Cairo", sans-serif !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  box-shadow: none !important;
+}
+
+.smash-reviews-widget .es-header-write-review-button:hover,
+.smash-reviews-widget [class*="WriteReviewButton"]:hover,
+.smash-reviews-widget .es-load-more-button:hover,
+.smash-reviews-widget [class*="LoadMoreButton"]:hover {
+  background: var(--smash-rw-red-hover) !important;
+  background-color: var(--smash-rw-red-hover) !important;
+}
+
+.smash-reviews-widget .es-review-content-control,
+.smash-reviews-widget .es-review-content-control *,
+.smash-reviews-widget [class*="ReviewText__ReadMore"] {
+  color: var(--smash-rw-red) !important;
+  font-weight: 700 !important;
+}
+
+.smash-reviews-widget .es-carousel-arrow-button,
+.smash-reviews-widget [class*="ArrowControl__ArrowControlContainer"] {
+  background: var(--smash-rw-cream) !important;
+  background-color: var(--smash-rw-cream) !important;
+  border: 2px solid var(--smash-rw-brown) !important;
+  color: var(--smash-rw-brown) !important;
+  box-shadow: none !important;
+}
+
+.smash-reviews-widget .es-carousel-arrow-button:hover,
+.smash-reviews-widget [class*="ArrowControl__ArrowControlContainer"]:hover {
+  background: var(--smash-rw-red) !important;
+  background-color: var(--smash-rw-red) !important;
+  border-color: var(--smash-rw-red) !important;
+  color: var(--smash-rw-cream) !important;
+}
+
+

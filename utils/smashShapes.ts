@@ -173,8 +173,8 @@ function batchApplySquircles(elements: HTMLElement[]) {
     const prevStroke = el.dataset.smashPrevStroke || '';
     const currStroke = strokeMode || 'default';
     if (
-      Math.abs(w - prevW) < 0.5 &&
-      Math.abs(h - prevH) < 0.5 &&
+      Math.abs(w - prevW) < 1 &&
+      Math.abs(h - prevH) < 1 &&
       prevStroke === currStroke
     ) {
       continue;
@@ -210,10 +210,16 @@ export function useSmashShapes(deps: unknown[] = []) {
 
     batchApplySquircles(elements);
 
+    let fontsRafId = 0;
     if (typeof document !== 'undefined' && document.fonts?.ready) {
       document.fonts.ready.then(() => {
         if (active) {
-          batchApplySquircles(elements);
+          fontsRafId = window.requestAnimationFrame(() => {
+            fontsRafId = 0;
+            if (active) {
+              batchApplySquircles(elements);
+            }
+          });
         }
       });
     }
@@ -221,6 +227,7 @@ export function useSmashShapes(deps: unknown[] = []) {
     if (typeof ResizeObserver === 'undefined') {
       return () => {
         active = false;
+        if (fontsRafId) window.cancelAnimationFrame(fontsRafId);
       };
     }
 
@@ -246,6 +253,7 @@ export function useSmashShapes(deps: unknown[] = []) {
     elements.forEach((el) => observer.observe(el));
     return () => {
       active = false;
+      if (fontsRafId) window.cancelAnimationFrame(fontsRafId);
       if (rafId) window.cancelAnimationFrame(rafId);
       observer.disconnect();
     };

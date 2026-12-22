@@ -27,6 +27,7 @@ import { BEST_SELLERS } from '../data/menuData';
 import { BUSINESS_INFO, FAQS, getPairedPath } from '../data/siteConfig';
 import OptimizedMenuImage from '../components/OptimizedMenuImage';
 import SeoHead from '../components/SeoHead';
+import ElfsightGoogleReviews from '../components/ElfsightGoogleReviews';
 
 export const Home: React.FC = () => {
   const { language, dir, saveLanguagePreference } = useLanguage();
@@ -671,29 +672,35 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. REVIEWS SECTION (Real Google Reviews only; No invented quotes) */}
-      <section className="py-12 md:py-16 px-4 md:px-8 bg-[#EBE5D0] border-b border-[#432724]/15">
-        <div className="max-w-4xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center gap-1.5 text-[#FF1C00] text-xs font-black uppercase tracking-widest">
-            <Star className="w-3.5 h-3.5 fill-[#FF1C00] text-[#FF1C00]" />
-            {isAr ? 'تقييمات Google الرسمية' : 'Verified Google Reviews'}
+      {/* 5. REVIEWS SECTION (Live Google Reviews via Elfsight) */}
+      <section className="py-12 md:py-16 px-4 md:px-8 bg-[#A5C7A5]/25 border-b border-[#432724]/15">
+        <div className="max-w-6xl mx-auto text-center space-y-6">
+          <div className="max-w-4xl mx-auto space-y-5">
+            <div className="inline-flex items-center gap-1.5 text-[#FF1C00] text-xs font-black uppercase tracking-widest">
+              <Star className="w-3.5 h-3.5 fill-[#FF1C00] text-[#FF1C00]" />
+              {isAr ? 'تقييمات Google الرسمية' : 'Verified Google Reviews'}
+            </div>
+
+            <h2 className="font-primary text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight text-[#432724]">
+              {isAr ? 'آراء زبائننا في رأس الخيمة' : 'Google Reviews'}
+            </h2>
+
+            <div className="flex justify-center items-center gap-1">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-6 h-6 fill-[#FF1C00] text-[#FF1C00]" />
+              ))}
+            </div>
+
+            <p className="text-xs md:text-sm text-[#432724]/85 max-w-xl mx-auto leading-relaxed">
+              {isAr
+                ? 'نعتمد على التقييمات الحقيقية الموثقة لزبائننا على خرائط Google. شاركنا تجربتك وساعد عشاق البرجر في رأس الخيمة على معرفة النكهة الحقيقية!'
+                : 'Verified feedback pulled directly from Google Maps. Taste the smash and share your genuine review to help fellow burger lovers in Ras Al Khaimah!'}
+            </p>
           </div>
 
-          <h2 className="font-primary text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight text-[#432724]">
-            {isAr ? 'آراء زبائننا في رأس الخيمة' : 'Google Reviews'}
-          </h2>
-
-          <div className="flex justify-center items-center gap-1">
-            {[...Array(5)].map((_, i) => (
-              <Star key={i} className="w-6 h-6 fill-[#FF1C00] text-[#FF1C00]" />
-            ))}
+          <div className="w-full pt-2">
+            <ElfsightGoogleReviews />
           </div>
-
-          <p className="text-xs md:text-sm text-[#432724]/85 max-w-xl mx-auto leading-relaxed">
-            {isAr
-              ? 'نعتمد على التقييمات الحقيقية الموثقة لزبائننا على خرائط Google. شاركنا تجربتك وساعد عشاق البرجر في رأس الخيمة على معرفة النكهة الحقيقية!'
-              : 'We only showcase verified feedback directly on Google Maps. Taste the smash and share your genuine review to help fellow burger lovers in Ras Al Khaimah!'}
-          </p>
 
           <div className="pt-2 flex flex-col sm:flex-row gap-4 justify-center items-center">
             <a
@@ -865,6 +872,15 @@ export const Home: React.FC = () => {
                   className="text-xs font-bold uppercase hover:text-[#FF1C00] transition-colors inline-flex items-center gap-1.5 leading-relaxed"
                 >
                   <span>Snapchat @smashb.uae</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href={BUSINESS_INFO.profiles.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-bold uppercase hover:text-[#FF1C00] transition-colors inline-flex items-center gap-1.5 leading-relaxed"
+                >
+                  <span>Facebook @smashbburgers</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>

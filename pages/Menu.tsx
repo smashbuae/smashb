@@ -494,6 +494,15 @@ const Menu: React.FC = () => {
                   <span>Snapchat @smashb.uae</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
+                <a
+                  href={BUSINESS_INFO.profiles.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-bold uppercase hover:text-[#FF1C00] transition-colors inline-flex items-center gap-1.5 leading-relaxed"
+                >
+                  <span>Facebook @smashbburgers</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
           </div>
